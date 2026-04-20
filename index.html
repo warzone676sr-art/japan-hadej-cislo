@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Koi Number Quest</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle at top, #12001f, #05010a);
+    color: #e6f7ff;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 25px;
+    color: #7df9ff;
+    text-shadow: 0 0 12px #7df9ff;
+    font-weight: normal;
+}
+
+.sub {
+    color: #bfa3ff;
+}
+
+.card {
+    margin-top: 30px;
+    padding: 20px;
+}
+
+input {
+    padding: 12px;
+    font-size: 16px;
+    width: 80px;
+    text-align: center;
+    border-radius: 10px;
+    border: none;
+    background: #1a1a2e;
+    color: white;
+}
+
+button {
+    padding: 12px 18px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7df9ff, #bfa3ff);
+    cursor: pointer;
+}
+
+#msg {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 30px;
+    color: #c7f9ff;
+}
+
+.info {
+    margin-top: 10px;
+    color: #bfa3ff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎴 Koi Number Quest</h1>
+<p class="sub">🌙 Chill Arcade (1–50 | 20 Levels)</p>
+
+<div class="card">
+    <div class="info">
+        Level: <span id="level">1</span> / 20<br>
+        Rozsah: 1 - 50<br>
+        Pokusy: <span id="tries">7</span>
+    </div>
+
+    <br>
+
+    <input id="guess" type="number" min="1" max="50">
+    <button onclick="check()">Enter</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+let level = 1;
+let max = 50;
+
+let secret = random();
+let tries = maxTries();
+
+function random() {
+    return Math.floor(Math.random() * max) + 1;
+}
+
+function maxTries() {
+    return 8 - Math.floor(level / 3);
+}
+
+function updateUI() {
+    document.getElementById("level").innerText = level;
+    document.getElementById("tries").innerText = tries;
+}
+
+function nextLevel() {
+    level++;
+
+    if (level > 20) {
+        document.getElementById("msg").innerHTML =
+            "🏮 WIN! Dokončil jsi 20 levelů 🎐";
+        return;
+    }
+
+    secret = random();
+    tries = maxTries();
+    updateUI();
+
+    document.getElementById("msg").innerHTML =
+        "🌸 Level up...";
+}
+
+function check() {
+    let g = Number(document.getElementById("guess").value);
+    let msg = document.getElementById("msg");
+
+    if (level > 20) return;
+
+    if (g < 1 || g > 50) {
+        msg.innerHTML = "⚠️ jen 1–50!";
+        return;
+    }
+
+    if (g === secret) {
+        msg.innerHTML = "✨ correct!";
+        nextLevel();
+        return;
+    }
+
+    tries--;
+
+    if (g > secret) {
+        msg.innerHTML = "🌊 too high...";
+    } else {
+        msg.innerHTML = "🌸 too low...";
+    }
+
+    document.getElementById("tries").innerText = tries;
+
+    if (tries <= 0) {
+        msg.innerHTML = "🕯 fail... bylo to " + secret;
+        level = 1;
+        secret = random();
+        tries = maxTries();
+        updateUI();
+    }
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
